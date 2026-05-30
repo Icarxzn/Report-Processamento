@@ -5,9 +5,9 @@ from google.oauth2.service_account import Credentials
 # Configurações
 SPREADSHEET_ID = "11oHwzOLnFnATg_s0vv1xsSXIWhrHK_dq0l2EboI5q6Q"
 SHEET_NAME = "Filtro"
-WEBHOOK_URL = "https://openapi.seatalk.io/webhook/group/Vegj9IjtTQmr1wUZr4Ky_Q"
+WEBHOOK_URL = "https://openapi.seatalk.io/webhook/group/O7JKKe30TayPXcH_a1Z09Q"
 CRED_FILE = "credencial.json"
-REPORT_LINK = "https://docs.google.com/spreadsheets/d/11oHwzOLnFnATg_s0vv1xsSXIWhrHK_dq0l2EboI5q6Q/edit?gid=806869551#gid=806869551"
+REPORT_LINK = "https://docs.google.com/spreadsheets/d/1cAVEqN-zkPA1h0KiB8mrn98OxuKRwpawOCcv6K9E3ag/edit?gid=894016051#gid=894016051"
 
 def get_emoji(value, target):
     """Retorna emoji baseado na comparação com o target"""
@@ -124,7 +124,7 @@ def build_report(rows):
     
     # Monta o relatório
     lines = [
-        "📊 Fechamento Diário - Processamento",
+        "📊 Fechamento Diário - Processamento Capacidade Packing",
         "",
         f"📅 Data: {data}",
         "",
