@@ -112,6 +112,36 @@ def build_report(rows):
     # Determina emoji
     emoji = get_emoji(fechamento_value, target_value)
     
+    # Identifica turnos fora do target (abaixo de 100%)
+    turnos_fora_target = []
+    try:
+        if t1_float < 100:
+            turnos_fora_target.append("T1")
+        if t2_float < 100:
+            turnos_fora_target.append("T2")
+        if t3_float < 100:
+            turnos_fora_target.append("T3")
+    except:
+        pass
+    
+    # Monta as menções baseadas nos turnos fora do target
+    mentions = []
+    if "T1" in turnos_fora_target:
+        mentions.extend([
+            "<mention-tag target='seatalk://user?email=caio.flor@shopee.com' />",
+            "<mention-tag target='seatalk://user?email=gustavo.motta@shopee.com' />"
+        ])
+    if "T2" in turnos_fora_target:
+        mentions.extend([
+            "<mention-tag target='seatalk://user?email=gabriel.apereira@shopee.com' />",
+            "<mention-tag target='seatalk://user?email=laudenor.junior@shopee.com' />"
+        ])
+    if "T3" in turnos_fora_target:
+        mentions.extend([
+            "<mention-tag target='seatalk://user?email=pedro.duarte@shopee.com' />",
+            "<mention-tag target='seatalk://user?email=alexandro.silva@shopee.com' />"
+        ])
+    
     # Busca TO's do turno ofensor (a partir da linha 10)
     tos_list = []
     if turno_ofensor and len(rows) > 9:
@@ -148,9 +178,15 @@ def build_report(rows):
             lines.append(f"{turno_ofensor}       {to}")
         lines.append("")
     
-    # Link do relatório
+    # Adiciona menções SOMENTE se houver turnos fora do target
+    if mentions:
+        lines.append("")
+        fyi_line = "fyi <mention-tag target='seatalk://user?email=hikaro.almeida@shopee.com' /> <mention-tag target='seatalk://user?email=thaian.braga@shopee.com' /> " + " ".join(mentions)
+        lines.append(fyi_line)
+    
+    lines.append("")
     lines.append("📊 Acesse o relatório completo:")
-    lines.append(REPORT_LINK)
+    lines.append("https://docs.google.com/spreadsheets/d/1WcrqSIEuXBUXxxOI6VklIF1x_Kl1OXPi18TEj1cs_aQ/edit?gid=2113883777#gid=2113883777")
 
     return "\n".join(lines)
 
