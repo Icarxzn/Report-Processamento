@@ -186,7 +186,7 @@ def build_report(rows):
     
     lines.append("")
     lines.append("📊 Acesse o relatório completo:")
-    lines.append("https://docs.google.com/spreadsheets/d/1WcrqSIEuXBUXxxOI6VklIF1x_Kl1OXPi18TEj1cs_aQ/edit?gid=2113883777#gid=2113883777")
+    lines.append("https://docs.google.com/spreadsheets/d/1cAVEqN-zkPA1h0KiB8mrn98OxuKRwpawOCcv6K9E3ag/edit?gid=894016051#gid=894016051")
 
     return "\n".join(lines)
 
