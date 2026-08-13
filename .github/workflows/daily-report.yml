@@ -2,9 +2,9 @@ name: Daily Processing Report
 
 on:
   schedule:
-    # Executa todos os dias às 8:00 da manhã (horário de Brasília UTC-3)
-    # 8:00 AM BRT = 11:00 UTC
-    - cron: '0 11 * * *'
+    # Executa todos os dias às 11:00 da manhã (horário de Brasília UTC-3)
+    # 11:00 AM BRT = 14:00 UTC
+    - cron: '0 14 * * *'
   workflow_dispatch:  # Permite executar manualmente
 
 jobs:
